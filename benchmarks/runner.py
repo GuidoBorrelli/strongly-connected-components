@@ -60,7 +60,8 @@ class BenchmarkSummaryRecord:
     max_runtime_seconds: float
     avg_edge_count: float
     avg_density: float
-    component_count: int
+    component_count: int  # Final repeat, retained for existing consumers.
+    avg_component_count: float | None = None
 
     def to_row(self) -> dict[str, str | int | float]:
         """Serialize the summary into a CSV-friendly row."""
@@ -176,6 +177,7 @@ def summarize_run_records(
                 avg_edge_count=mean(edge_counts),
                 avg_density=mean(densities),
                 component_count=records[-1].component_count,
+                avg_component_count=mean(r.component_count for r in records),
             )
         )
 

@@ -6,7 +6,7 @@ This is an executed example of the measurement pipeline, using generated graphs 
 
 - Date: 14 November 2026 (UTC timestamp in the metadata).
 - Runtime: Python 3.14.3, macOS arm64; exact platform and package versions are recorded in [metadata.json](benchmarks/portfolio-small/metadata.json).
-- Algorithm/runner source: [9f9d062](https://github.com/GuidoBorrelli/strongly-connected-components/tree/9f9d06275c7f5b73daf2d74810f976329bbc610e); the portfolio changes do not alter those implementations.
+- Algorithm/runner source: [9f9d062](https://github.com/GuidoBorrelli/strongly-connected-components/tree/9f9d06275c7f5b73daf2d74810f976329bbc610e); the archived CSV files use the original export format.
 - Inputs: 50 and 100 nodes at each of three edge probabilities: `1/n`, `3/n`, and `1/(n**0.1)`.
 - Sampling: five independently seeded graph instances per case, starting from seed 42. Each instance is shared by all three algorithms.
 - Output: **90 timed executions**, **18 summary rows**. All 30 generated graph instances were additionally checked against NetworkX for all three algorithms, outside the timed measurements.
@@ -23,6 +23,8 @@ Mean milliseconds per execution:
 | sparse-50 | 0.287 | 0.280 | 0.186 |
 
 Inspect [all raw runs](benchmarks/portfolio-small/runs.csv), [unrounded summaries](benchmarks/portfolio-small/summary.csv), and [metadata](benchmarks/portfolio-small/metadata.json). The observed means range from approximately 0.168 to 2.631 ms. That range describes this run only.
+
+The archived summary's `component_count` comes from the final repeat. For example, the five medium-100 graphs have 8, 12, 12, 10 and 13 components, averaging 11. New summaries retain the final count and add `avg_component_count` across all repeats.
 
 ## Reproduce
 
